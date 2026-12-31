@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selamat Tahun Baru 2027, Surat Tengah Malam</title>
+  <meta name="description" content="Sebuah surat malam pergantian tahun yang ditemani kembang api dan suara langit tengah malam.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Langsung ke isi surat</a>
+
+  <canvas id="fireworks-canvas" class="sky-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="year-mark" aria-label="Pergantian tahun 2026 ke 2027">
+        <span class="year-old">2026</span>
+        <span class="motif-diamond" aria-hidden="true"></span>
+        <span class="year-new">2027</span>
+      </div>
+
+      <nav class="sky-controls" aria-label="Kontrol kembang api dan suara">
+        <button
+          type="button"
+          id="btn-sound"
+          class="ctrl-btn"
+          aria-pressed="false"
+        >
+          <svg class="ctrl-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5L6 9H3v6h3l5 4V5z"></path>
+            <path class="sound-wave-off" d="M22 9l-6 6M16 9l6 6"></path>
+            <path class="sound-wave-on" d="M15.5 8.5a5 5 0 010 7M19 5a9.5 9.5 0 010 14"></path>
+          </svg>
+          <span class="ctrl-label" id="sound-label">Suara: Mati</span>
+        </button>
+
+        <button
+          type="button"
+          id="btn-motion"
+          class="ctrl-btn"
+          aria-pressed="false"
+        >
+          <svg class="ctrl-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect class="icon-pause" x="6" y="5" width="4" height="14" rx="1"></rect>
+            <rect class="icon-pause" x="14" y="5" width="4" height="14" rx="1"></rect>
+            <polygon class="icon-play" points="7,5 19,12 7,19"></polygon>
+          </svg>
+          <span class="ctrl-label" id="motion-label">Jeda Langit</span>
+        </button>
+
+        <button
+          type="button"
+          id="btn-salvo"
+          class="ctrl-btn ctrl-btn-accent"
+        >
+          <span class="ctrl-label">Nyalakan Kembang Api</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-main">
+    <section class="opening-stage" id="opening-stage" aria-labelledby="page-title">
+      <div class="opening-copy">
+        <div class="countdown-card" id="countdown-bar" aria-live="off">
+          <span class="countdown-label" id="countdown-label">Menuju Tengah Malam 2027</span>
+          <div class="countdown-grid" id="countdown-grid">
+            <div class="countdown-unit">
+              <span class="countdown-num" id="cd-hours">00</span>
+              <span class="countdown-unit-label">Jam</span>
+            </div>
+            <span class="countdown-sep" aria-hidden="true">:</span>
+            <div class="countdown-unit">
+              <span class="countdown-num" id="cd-minutes">00</span>
+              <span class="countdown-unit-label">Menit</span>
+            </div>
+            <span class="countdown-sep" aria-hidden="true">:</span>
+            <div class="countdown-unit">
+              <span class="countdown-num" id="cd-seconds">00</span>
+              <span class="countdown-unit-label">Detik</span>
+            </div>
+          </div>
+          <span class="countdown-arrived" id="countdown-arrived" hidden>Selamat Datang 2027</span>
+        </div>
+        <h1 id="page-title" class="hero-title">Selamat Tahun Baru 2027</h1>
+        <p class="hero-subtitle">
+          Sebelum tahun ini benar-benar berakhir, ada sebuah surat yang tertinggal untukmu di bawah langit tengah malam.
+        </p>
+      </div>
+
+      <div class="envelope-frame" id="envelope-frame">
+        <div class="envelope-foil-border" aria-hidden="true"></div>
+        <div class="envelope-flap-wrap" aria-hidden="true">
+          <div class="envelope-flap"></div>
+        </div>
+        <div class="envelope-seam-left" aria-hidden="true"></div>
+        <div class="envelope-seam-right" aria-hidden="true"></div>
+
+        <div class="envelope-seal-wrap">
+          <button
+            type="button"
+            id="btn-open-letter"
+            class="wax-seal-btn"
+            aria-expanded="false"
+            aria-controls="letter-section"
+          >
+            <span class="wax-seal-year">2027</span>
+            <span class="wax-seal-text">Buka Surat</span>
+          </button>
+        </div>
+
+        <div class="envelope-body">
+          <p class="envelope-to">Untuk kamu, di penghujung tahun</p>
+          <div class="motif-rule" aria-hidden="true">
+            <span class="motif-line"></span>
+            <span class="motif-diamond"></span>
+            <span class="motif-line"></span>
+          </div>
+          <p class="envelope-hint">
+            Ketuk segel lilin untuk membuka surat dan menyalakan suara kembang api.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section
+      id="letter-section"
+      class="letter-stage"
+      aria-labelledby="letter-heading"
+      hidden
+    >
+      <article class="letter-paper">
+        <div class="reading-progress" aria-hidden="true">
+          <div class="reading-progress-fill" id="reading-progress-fill"></div>
+        </div>
+
+        <header class="letter-header">
+          <p class="letter-date">31 Desember 2026, menjelang tengah malam</p>
+          <h2 id="letter-heading" class="letter-heading" tabindex="-1">Sebelum Tahun Ini Berakhir</h2>
+          <div class="motif-rule motif-rule-paper" aria-hidden="true">
+            <span class="motif-line"></span>
+            <span class="motif-diamond"></span>
+            <span class="motif-line"></span>
+          </div>
+        </header>
+
+        <div id="letter-status" class="letter-status" role="status" aria-live="polite" hidden></div>
+
+        <div id="letter-body" class="letter-body"></div>
+
+        <footer class="letter-footer">
+          <div class="motif-rule motif-rule-paper" aria-hidden="true">
+            <span class="motif-line"></span>
+            <span class="motif-diamond"></span>
+            <span class="motif-line"></span>
+          </div>
+          <div class="letter-actions">
+            <button type="button" id="btn-finale" class="paper-btn paper-btn-primary">
+              Nyalakan Kembang Api
+            </button>
+            <button type="button" id="btn-close-letter" class="paper-btn paper-btn-secondary">
+              Lipat Surat
+            </button>
+          </div>
+        </footer>
+      </article>
+    </section>
+
+    <div class="sky-watch-bar" id="sky-watch-bar" hidden>
+      <button type="button" id="btn-return-letter" class="ctrl-btn ctrl-btn-accent">
+        Kembali ke Surat
+      </button>
+      <button type="button" id="btn-encore" class="ctrl-btn">
+        Luncurkan Lagi
+      </button>
+    </div>
+
+    <p id="live-announcer" class="sr-only" aria-live="polite"></p>
+  </main>
+
+  <script src="audio.js" defer></script>
+  <script src="fireworks.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
